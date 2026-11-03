@@ -82,3 +82,6 @@ customEmitter.emit('respuesta')
 
 ---------------------
 Streams: se usan para leer o escribir de manera secuencial. Hay cuatro tipos de streams: writable, se usa para escribir datos de manera secuencial; readable, usado para leer datos de manera secuencial; duplex, usado para leer y escribir datos de manera secuencial; transform, sirve para modificar los datos mientras se escribe o lee. Muchos módulos integrados implementan streams (tal y como pasa con los eventos). Los streams son un tema avanzado de node
+
+-------------------
+Cuando realizamos un proyecto de node podemos agregar la opción type: module al package.json. Esto genera varios cambios, por ejemplo: cambia la manera de importar módulos y exportar funciones y variables; el objeto global __dirname deja de estar disponible (podemos crearlo nosotros mismos de otra manera) 

@@ -1,0 +1,3 @@
+py -<version> <script> --> ejecuta el script que indiquemos con la versión de Python que elijamos. Esto es útil porque puede ser que tengamos varias instancias de Python en nuestra PC, por ejemplo py -3.13 script.py
+
+python -c "import sys; print(sys.executable)" --> este comando nos dice que versión de Python se utiliza cuando ejecutamos el comando Python <script>

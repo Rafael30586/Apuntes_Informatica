@@ -15,3 +15,4 @@ npm install --> si está el archivo package.json en el directorio, instala los n
 npm install <paquete> -D --> instala la dependencia como "dev dependency"
 
 npm install <paquete> --save-dev --> idem al anterior
+

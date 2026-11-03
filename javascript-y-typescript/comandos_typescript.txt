@@ -1,0 +1,10 @@
+npm install -g typescript --> se instala typescript globalmente (debemos tener node instalado)
+
+tsc <archivo> --> transpila en código JavaScript el archivo de typescript que indiquemos
+
+tsc <archivo> -w --> se realiza transpilaciòn en modo observador. A medida que hacemos cambios en el ts, los cambios se hacen solos en el js sin que tengamos que transpilar manualmente
+
+tsc -init --> crea un proyecto typescript en el directorio
+
+tsc -w --> una vez estamos n un proyecto de typescript, este comando nos sirve para transpilar todos los archivos ts del proyecto
+

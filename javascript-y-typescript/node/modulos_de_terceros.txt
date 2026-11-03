@@ -7,3 +7,25 @@ dotenv --> es para la utilización de variables de entorno en el proyecto
 env-var --> sirve para mostrar las variables de entorno según diferentes tipos, por ejemplo, number
 
 json-server --> permite trabajar con una base de datos en memoria
+
+mongoose --> conexión con mongo DB
+
+body-parser --> hace parsing del cuerpo de solicitudes entrantes, disponible bajo la propiedad req.body
+
+node-dev --> reinicia el proceso de node automáticamente cuando un archivo es modificado
+
+ts-node-dev --> reinicia el proceso de node cuando cualquiera de los archivos requeridos cambia (como el node-dev estándar) pero comparte compilación typescript entre reinicios 
+
+@types/express --> contiene tipado para express
+
+@types/jsonwebtoken --> contiene tipos para jsonwebtoken. Sirve para implementar jsonmwebtoken
+
+@types/bcrypt --> contiene tipos para bcrypt. Sirve para hashear contraseñas
+
+@types/node --> para trabajar con tipos en node
+
+rimraf -->
+
+prisma --> conexión con PostgreSQL
+
+typescript --> sirve para trabajar con typecript en node

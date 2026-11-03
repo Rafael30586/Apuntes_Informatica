@@ -16,6 +16,8 @@ rmdir <carpeta> --> borra una carpeta que le indiquemos. La carpeta debe estar v
 
 rmdir /S <directorio> --> borra un directorio que contenga archivos.
 
+where <programa> --> indica el o los directorios en los cuales está el programa.
+
 type nul > <nombre> --> creamos un archivo con el nombre que le indiquemos.
 
 copy null > <nombre> --> otra forma de crear un archivo.

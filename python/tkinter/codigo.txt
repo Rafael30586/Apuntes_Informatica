@@ -1,1 +1,6 @@
 Para empezar a trabajar con Tkinter hay que crear la raíz --> <variable> = TK()
+
+-------------------------------------
+En Tkinter hay un tipo especial de variables que pueden ser de tipo entero, string, etc. Ejemplo
+
+variable = IntVar()
