@@ -1,0 +1,30 @@
+Tupos de datos numéricos
+
+Ejemplos:
+
+const num1: number = 10 --> número entero
+
+const num3: number = 2.5e3 --> notación exponencial
+
+const num4: number = 1.5e-2 --> notación exponencial negativa
+
+const num5: number = 0xA --> hexadecimales (base 16)
+
+const num6: number = 0o12 --> octales (base 8)
+
+const num7: number = 0b1010 --> binarios
+
+---------------------
+El tipo undefined corresponde a variables a las que no les hemos asignado un valor. Si lo deseamos, podemos crear variables que puedan almacenar el valor undefined, por ejemplo: 
+
+let variable: undefined
+
+--------------------
+Se puede crear nuestros propios tipos, por ejemplo
+
+type Nombre = string | null
+
+----------------------
+En este lenguaje se puede hacer casting de objetos, por ejemplo:
+
+const form = document.getElementById("product-form)" as HTMLFormElement

@@ -2,4 +2,17 @@ Cuando ejecutamos un archivo .class en la terminal, podemos pasarle argumentos: 
 
 Podemos ejecutar código java en la terminal si hacemos jshell + enter. Hecho esto podemos crear variables, asignarles valores, imprimir en consola, etc. Para salir de esta Shell hay que hacer /exit + enter
 
-Si tenemos un proyecto en el cual estamos trabajando en Eclipse sin usar una build tool, podemos hacer click derecho en el proyecto, ir a configure y luego "convert to Maven prject". De esta manera podemos convertir proyectos en proyectos de maven
+Si tenemos un proyecto en el cual estamos trabajando en Eclipse sin usar una build tool, podemos hacer click derecho en el proyecto, ir a configure y luego "convert to Maven prject". De esta manera podemos convertir proyectos en proyectos de Maven
+
+----------------------------------
+Diferencias entre HashMap y ConcurrentHashMap
+
+La diferencia fundamental es que un HashMap no es thread-safe, mientras que un ConcurrentHashMap está diseñado para permitir que varios hilos accedan y modifiquen el mapa concurrentemente de manera segura. Otras diferencias:
+* HashMap permite claves y valores null; el concurrente no
+* HashMap tiene mayor rendimiento en escenarios de un solo hilo; el CHM puede tener mayor costo por coordinación entre hilos
+* Operaciones atómicas: los HashMaps no proporcionan garantías de concurrencia; los CHM ofrecen operaciones atómicas específicas
+* Sincronización: Los HM no incorporan sincronización; los CHM utilizan mecanismos internos de sincronización
+
+HM no garantiza un comportamiento correcto cuando varios hilos modifican concurrentemente su estructura. Esto puede provocar: condiciones de carrera; pérdida de actualizaciones; lecturas inconsistentes; problemas durante modificaciones estructurales concurrentes
+
+Detalle importante: que CHM sea thread-safe no significa que todas las operaciones compuestas que hagamos con él sean automáticamente atómicas    

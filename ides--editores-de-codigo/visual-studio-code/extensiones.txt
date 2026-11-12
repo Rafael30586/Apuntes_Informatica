@@ -1,0 +1,5 @@
+REST clinte --> sirve para enviar solicitudes a un servidor desde un archivo test.rest. En este archivo se coloca, por ejemplo lo siguiente: 
+### TEST GET / WEBSITE
+GET http://localhost:8383  
+
+Luego clickeamos en donde dice Send Request y nos enviará una respuesta donde mostrará datos de la respuesta (cabaceras, código de estado, ect). El autor es Huachao Mao

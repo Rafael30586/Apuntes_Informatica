@@ -1,0 +1,1 @@
+cambiar entre pestañas abiertas --> ctrl + F6

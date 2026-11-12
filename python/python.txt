@@ -1,0 +1,4 @@
+En Python hay un módulo llamado json que sirve para trabajar con json cuando, por ejemplo, queremos conectarnos a APIs
+
+--------------------
+requests es un módulo que puede instalarse con pip install y permite realizar solicitudes a APIs
