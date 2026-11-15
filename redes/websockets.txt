@@ -1,0 +1,33 @@
+https://docs.oracle.com/javaee/7/tutorial/websocket001.htm#BABDABHF
+
+Este protocolo es simétrico una vez la conexión entre cliente y servidor se ha establecido; el cliente y el servidor pueden enviarse mensajes entre sí en cualquier momento mientras la conexión está abierta, y pueden cerrar la conexión en cualquier momento. Los clientes se suelen conectar a un servidor, y los servidores pueden aceptar conexiones de múltiples clientes
+
+El protocolo websocket tiene dos partes: handshake y transferencia de datos. El cliente inicia el handshake al enviar una solicitud a un endpoint de websocket usando su URI. El handshake es compatible con la estructura basad en HTTP: los servidores web lo interpretan como una solicitud de "upgrade" de conexión HTTP. Un ejemplo de handshake de un cliente se ve así
+
+GET /path/to/websocket/endpoint HTTP/1.1
+Host: localhost
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Key: xqBt3ImNzJbYqRINxEFlkg==
+Origin: http://localhost
+Sec-WebSocket-Version: 13
+
+Un ejemplo de handshake desde el servidor en respuesta al cliente se ve así:
+
+HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: K7DJLdLooIwIG/MOpvWFB3y3FE8=
+
+El servidor aplica una operación conocida del valor de la cabecera Sec-Websocket-key para generar el valor de la cabecera Sec-WebSocket-Key, y la conexión es establecida exitosamente si el resultado coincide con el valor recibido del servidor. El cliente y el servidor pueden enviarse mensajes entre sí luego de un handshake exitoso. 
+
+WebSocket soporta mensajes de texto (codificados como UTF-8) y mensajes binarios. Los frames de control en WebSocket son close, ping y pong (una respuesta a una frame ping). Las frames ping y pong pueden tener datos de aplicación.
+
+Los endpoints de websocket se representan por URIs que tiene el siguiente formato:
+
+ws://host:port/path?query
+wss://host:port/path?query
+
+El ws representa una conexión no encriptada, y la wss representa una conexión encriptada. El puerto es opcional; el número de puerto por defecto es 80 para conexión sin encriptar y 443 para conexiones encriptadas
+
+Los navegadores web modernos implementan el protocolo websocket y proveen una API de JavaScript para conectarse a endpoints, enviar mensajes, asignar métodos callback para eventos de websocket (como conexiones abiertas, mensajes recibidos y conexiones cerradas)
