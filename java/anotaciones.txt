@@ -2,17 +2,14 @@ Cuando ejecutamos un archivo .class en la terminal, podemos pasarle argumentos: 
 
 Podemos ejecutar código java en la terminal si hacemos jshell + enter. Hecho esto podemos crear variables, asignarles valores, imprimir en consola, etc. Para salir de esta Shell hay que hacer /exit + enter
 
-Si tenemos un proyecto en el cual estamos trabajando en Eclipse sin usar una build tool, podemos hacer click derecho en el proyecto, ir a configure y luego "convert to Maven prject". De esta manera podemos convertir proyectos en proyectos de Maven
+Si tenemos un proyecto en el cual estamos trabajando en Eclipse sin usar una build tool, podemos hacer click derecho en el proyecto, ir a configure y luego "convert to Maven project". De esta manera podemos convertir proyectos en proyectos de Maven
 
 ----------------------------------
-Diferencias entre HashMap y ConcurrentHashMap
 
-La diferencia fundamental es que un HashMap no es thread-safe, mientras que un ConcurrentHashMap está diseñado para permitir que varios hilos accedan y modifiquen el mapa concurrentemente de manera segura. Otras diferencias:
-* HashMap permite claves y valores null; el concurrente no
-* HashMap tiene mayor rendimiento en escenarios de un solo hilo; el CHM puede tener mayor costo por coordinación entre hilos
-* Operaciones atómicas: los HashMaps no proporcionan garantías de concurrencia; los CHM ofrecen operaciones atómicas específicas
-* Sincronización: Los HM no incorporan sincronización; los CHM utilizan mecanismos internos de sincronización
+Existe la clase Number, de la cual heredan Integer, Float, Double, BigDecimal y otras
 
-HM no garantiza un comportamiento correcto cuando varios hilos modifican concurrentemente su estructura. Esto puede provocar: condiciones de carrera; pérdida de actualizaciones; lecturas inconsistentes; problemas durante modificaciones estructurales concurrentes
+--------------------------
+Las clases puede implementar la interfaz Comparable, que sirve para comparar objetos de la clase de acuerdo a un criterio que elijamos
 
-Detalle importante: que CHM sea thread-safe no significa que todas las operaciones compuestas que hagamos con él sean automáticamente atómicas    
+-------------------------
+El método Collectors.sort() permite ordenar los elementos de una lista de acuerdo al método copmpareTo. La clase de los elementos de la lista debe implementar la interfaz comparable

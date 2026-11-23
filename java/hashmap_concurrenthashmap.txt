@@ -1,0 +1,93 @@
+Diferencias entre HashMap y ConcurrentHashMap
+
+La diferencia fundamental es que un HashMap no es thread-safe, mientras que un ConcurrentHashMap está diseñado para permitir que varios hilos accedan y modifiquen el mapa concurrentemente de manera segura. Otras diferencias:
+* HashMap permite claves y valores null; el concurrente no
+* HashMap tiene mayor rendimiento en escenarios de un solo hilo; el CHM puede tener mayor costo por coordinación entre hilos
+* Operaciones atómicas: los HashMaps no proporcionan garantías de concurrencia; los CHM ofrecen operaciones atómicas específicas
+* Sincronización: Los HM no incorporan sincronización; los CHM utilizan mecanismos internos de sincronización
+
+HM no garantiza un comportamiento correcto cuando varios hilos modifican concurrentemente su estructura. Esto puede provocar: condiciones de carrera; pérdida de actualizaciones; lecturas inconsistentes; problemas durante modificaciones estructurales concurrentes
+
+Detalle importante: que CHM sea thread-safe no significa que todas las operaciones compuestas que hagamos con él sean automáticamente atómicas
+
+Ejemplo
+
+if(!map.containsKey("apples")){
+  map.put("apples",10);
+}    
+
+Este secuencia tiene un problema: entre containsKey() y put(), otro hilo podría modificar el mapa.
+Para resolverlo podemos utilizar:
+
+map.putIfAbsent("apples",10)
+
+------------------------------------------
+¿Cómo funciona internamente ConcurrentHashMap?
+
+La implementación de ConcurrentHashMap fue cambiando entre versiones de java
+
+HashMap: internamente utiliza una estructura basada en un array de buckets, donde cada posición puede contener:
+
+* Una lista enlazada de nodos
+* Un árbol negro cuando se cumplen determinadas condiciones de colisiones
+
+Cuando dos claves tienen el mismo índice calculado a partir de su hashCode(), se produce una colisión
+
+ConcurrentHashMap: Desde java 8 utiliza una estrategia que combina diferentes mecanismos de concurrencia:
+
+CAS (compare and swap): permite realizar determinadas actualizaciones atómicas sin utilizar bloques tradicionales
+sinchronized: se utiliza para sincronizar determinadas modificaciones sobre los buckets
+volatile: se utiliza para garantizar la visibilidad de determinados cambios entre hilos
+
+Una cuestión importante es que CHM no bloquea todo el mapa cuando un hilo realiza una modificación. Esto permite que diferentes hilos trabajen concurrentemente sobre distintas partes de la estructura
+
+Antes de java 8, CHM utilizaba segmentos para dividir el mapa y permitir la concurrencia. La implementación moderna ya no utiliza ese mecanismo de segmentación
+
+
+-------------------
+Operaciones atómicas
+
+CHM proporciona varios métodos que permiten realizar operaciones compuestas de manera atómica
+Los más importantes son:
+
+putIfAbsent() --> inserta un elemento solamente si la clave no existe
+compute() --> Calcula un nuevo valor para una clave
+computeIfAbsent() --> calcula un valor si la clave no tiene uno asociado
+computeIfPresent() --> calcula un nuevo valor si la clave ya tiene uno asociado
+merge() --> combina un valor existente con uno nuevo
+replace() --> reemplaza un valor bajo determinadas condiciones
+
+----------------------
+Iteradores: fail-fast vs weakly consistent
+
+Hashmap: Sus iteradores son fail-fast. Esto significa que, si detectan modificaciones estructurales del mapa durante la iteración (que no sean realizadas mediante el propio iterador), pueden lanzar una excepción ConcurrentModificationException
+Por ejemplo:
+
+Map<Integer, String> map = new HashMap<>();
+
+map.put(1, "Java");
+map.put(2, "Python");
+
+for (Integer key : map.keySet()) {
+    map.put(3, "JavaScript");
+}
+
+Este código puede lanzar ConcurrentModificationException
+Hay que recordar que el mecanismo fail-fast es de mejor esfuerzo: no garantiza detectar absolutamente todas las modificaciones concurrentes
+
+ConcurrentHashMap: Sus iteradores son weakly consistent. Esto significa que:
+* No lanzan ConcurrentModificationException por modificaciones concurrentes
+* Pueden reflejar modificaciones realizadas durante la iteración
+* No proporcionan una fotografía consistente (snapshot) del mapa en un instante determinado
+
+ConcurrentHashMap<Integer, String> map =
+    new ConcurrentHashMap<>();
+
+map.put(1, "Java");
+map.put(2, "Python");
+
+for (Integer key : map.keySet()) {
+    map.put(3, "JavaScript");
+}
+
+Este código no debería lanzar ConcurrentModificationException por esa modificación concurrente

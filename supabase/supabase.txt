@@ -1,0 +1,1 @@
+Cuando creamos tablas podemos configurar RLS policies, que tienen repercusiones en lo que ocurre cuando realizamos solicitudes a un endpoint. Pueden servir, por ejemplo, para que insertar filas a una tabla pueda ser realizado solo por usuarios autenticados utilizando un jwt

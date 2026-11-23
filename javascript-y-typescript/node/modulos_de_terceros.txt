@@ -26,10 +26,14 @@ ts-node-dev --> reinicia el proceso de node cuando cualquiera de los archivos re
 
 rimraf -->
 
-prisma --> conexión con PostgreSQL
+prisma --> conexión con PostgreSQL (es un ORM)
 
 typescript --> sirve para trabajar con typecript en node
 
 bcryptjs -->
 
 jsonwebtoken --> sirve para implementar jsonwebtoken
+
+pg --> cliente para PostgreSQL
+
+@prisma/client

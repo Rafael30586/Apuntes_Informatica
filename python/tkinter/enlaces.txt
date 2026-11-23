@@ -1,0 +1,2 @@
+Una muy buena guía de como usar Tkinter
+https://www.geeksforgeeks.org/python/python-gui-tkinter/

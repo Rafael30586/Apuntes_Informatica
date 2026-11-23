@@ -21,3 +21,6 @@ Teorema de CAP
 Blob storage
 tty
 
+Probar de utilizar un cliente websocket con el siguiente enlace:
+https://es.javascript.info/websocket
+

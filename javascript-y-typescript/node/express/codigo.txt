@@ -1,0 +1,1 @@
+Cuando queremos procesar un argumento de un endpoint podemos hacer req.query , por ejemplo, para el caso localhost:5003?todo=java . Para este caso sería const {todo} = req.query
