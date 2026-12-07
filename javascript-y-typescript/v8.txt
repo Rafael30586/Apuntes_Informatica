@@ -1,0 +1,10 @@
+https://en.wikipedia.org/wiki/V8_(JavaScript_engine)
+
+V8 es un motor JavaScript y webAseembly desarrollado por Google para su navegador Chrome. V8 es gratis y de código abierto y parte del proyecto Chromiun. También se utiliza en contexto de no-navegador, como node js. Otros entornos de ejecución de JavaScript usan motores alternativos, como Bun y Hermes
+
+---------------------------------
+https://www.geeksforgeeks.org/node-js/explain-v8-engine-in-node-js/
+
+_____________________
+Resumir lo del enlace
+_____________________

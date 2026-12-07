@@ -1,4 +1,4 @@
-Los backticks en JavaScript permiten escribir strings en varias lúneas de código, por ejemplo
+Los backticks en JavaScript permiten escribir strings en varias líneas de código, por ejemplo
 `
 Hola
 mundo

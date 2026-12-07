@@ -2,3 +2,6 @@ En Python hay un módulo llamado json que sirve para trabajar con json cuando, p
 
 --------------------
 requests es un módulo que puede instalarse con pip install y permite realizar solicitudes a APIs
+
+---------------------------
+Un trucazo. A la hora de desarrollar un frontend para una aplicación se puede hacer en la terminal y en el directorio de trabajo python -m http.server <número_de_puerto> . De esta manera se puede, por ejemplo, exportar variables de un archivo de javascript a otro sin tener problemasd de cors

@@ -37,3 +37,7 @@ jsonwebtoken --> sirve para implementar jsonwebtoken
 pg --> cliente para PostgreSQL
 
 @prisma/client
+
+morgan --> es un logger
+
+bignumber.js --> permite trabajar mejor con decimales
