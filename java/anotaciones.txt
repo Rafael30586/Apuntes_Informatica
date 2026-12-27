@@ -13,3 +13,19 @@ Las clases puede implementar la interfaz Comparable, que sirve para comparar obj
 
 -------------------------
 El método Collectors.sort() permite ordenar los elementos de una lista de acuerdo al método copmpareTo. La clase de los elementos de la lista debe implementar la interfaz comparable
+
+-----------------------
+En java podemos crear un thread pool con la interfaz ExecutorService y la clase Executors. Ejemplo
+
+ExecutorService executor = Executors.newFixedThreadPool(5)
+executor.submit(new MiHilo());
+executor.submit(new MiHilo());
+executor.submit(new MiHilo());
+executor.submit(new MiHilo());
+executor.submit(new MiHilo());
+executor.shutdown();
+
+La clase MiHilo es una clase que implementa Runnable. El método shutdown es para liberar los hilos. El método submit retorna un objeto de tipo Future, que, según la api de java, representa el resultado de una computación asíncrona
+
+--------------------------------
+La interfaz Serializable indica que la instancia de una clase puede ser escrita en disco o transmitida por una red

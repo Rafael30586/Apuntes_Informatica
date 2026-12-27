@@ -11,3 +11,7 @@ https://www.datacamp.com/es/doc/java/volatile
 
 Palabra reservada synchronized:
 https://www.datacamp.com/doc/java/synchronized
+
+Utilización de interfaz Serializable
+https://www.baeldung.com/java-serialization
+https://stackoverflow.com/questions/5260959/what-is-serializable-in-java
