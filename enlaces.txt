@@ -22,3 +22,6 @@ https://www.freecodecamp.org/news/what-is-base64-encoding/
 
 JWT
 https://www.jwt.io/
+
+CMSs
+https://www.ibm.com/mx-es/think/topics/content-management-system

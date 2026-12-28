@@ -1,0 +1,1 @@
+Realizar resumen sobre server side rendering

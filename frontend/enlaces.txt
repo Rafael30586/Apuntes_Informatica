@@ -1,0 +1,3 @@
+Server side rendering
+https://developer.mozilla.org/en-US/docs/Glossary/SSR
+https://www.arsys.es/blog/que-es-server-side-rendering-ssr-y-cuales-son-sus-ventajas
