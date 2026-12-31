@@ -1,0 +1,4 @@
+API sobre valor de varias monedas frente al peso argentino
+https://dolarapi.com/docs/argentina/
+Se puede conocer el valor del dólar en la fecha que decidamos, por ejemplo: 
+https://api.argentinadatos.com/v1/cotizaciones/dolares/blue/2025/03/25 --> el valor del dólar blue en la fecha 25/03/2025 
